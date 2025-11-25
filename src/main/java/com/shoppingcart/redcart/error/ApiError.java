@@ -1,0 +1,21 @@
+package com.shoppingcart.redcart.error;
+
+import lombok.Data;
+import org.springframework.http.HttpStatusCode;
+
+import java.time.LocalDateTime;
+
+@Data
+public class ApiError {
+    private LocalDateTime dateTime;
+    private String error;
+    private HttpStatusCode statusCode;
+
+    public ApiError() {this.dateTime = LocalDateTime.now();}
+
+    public ApiError(String error, HttpStatusCode statusCode){
+        this();
+        this.error = error;
+        this.statusCode = statusCode;
+    }
+}
